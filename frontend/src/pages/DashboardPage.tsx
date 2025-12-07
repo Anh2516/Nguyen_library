@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '@/redux/authSlice';
 import { useNavigate } from 'react-router-dom';
 import BorrowModal from '@/components/borrows/BorrowModal';
-import { Plus, LogOut, Clock, BookOpen, Users, ReceiptText, AlertTriangle } from 'lucide-react';
+import { Plus, LogOut, Clock, BookOpen, Users, ReceiptText, AlertTriangle, BarChart3, ArrowRight } from 'lucide-react';
 import './DashboardPage.css';
 import { apiThuVien } from '@/api/apiThuVien';
 
@@ -15,8 +15,9 @@ const DashboardPage: React.FC = () => {
   const user = useSelector((state: any) => state.auth.user);
   const [modalOpen, setModalOpen] = useState(false);
   
-  // State lưu tổng số sách lấy từ SQL
-  const [tongSoSach, setTongSoSach] = useState<number | string>('...');
+  // State lưu dữ liệu thống kê
+  const [overview, setOverview] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -30,20 +31,20 @@ const DashboardPage: React.FC = () => {
     { id: 3, name: 'Lê Văn Cường', action: 'đã mượn sách', book: 'Thuật toán và Cấu trúc dữ liệu' },
   ];
 
-  // --- GIỮ LẠI ĐOẠN NÀY: Gọi API lấy số liệu thực tế từ SQL ---
+  // Gọi API lấy thống kê tổng quan
   useEffect(() => {
-    const laySoLieu = async () => {
+    const layThongKe = async () => {
       try {
-        const data = await apiThuVien.layDanhSachSach(1, '');
-        if (data && data.phanTrang) {
-          setTongSoSach(data.phanTrang.tongSoBanGhi);
-        }
+        setLoading(true);
+        const data = await apiThuVien.getOverview();
+        setOverview(data);
       } catch (error) {
-        console.error("Lỗi lấy số liệu:", error);
-        setTongSoSach(0);
+        console.error("Lỗi lấy thống kê:", error);
+      } finally {
+        setLoading(false);
       }
     };
-    laySoLieu();
+    layThongKe();
   }, []);
 
   return (
@@ -56,9 +57,18 @@ const DashboardPage: React.FC = () => {
             <Clock size={18} /> {new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
         </div>
-        <button onClick={handleLogout} className="logout-btn">
-          <LogOut size={20} /> Đăng xuất
-        </button>
+        <div className="header-actions">
+          <button 
+            onClick={() => navigate('/statistics')} 
+            className="statistics-header-btn"
+            title="Xem thống kê chi tiết"
+          >
+            <BarChart3 size={20} /> Thống kê
+          </button>
+          <button onClick={handleLogout} className="logout-btn">
+            <LogOut size={20} /> Đăng xuất
+          </button>
+        </div>
       </div>
       
       {/* Các ô thống kê */}
@@ -71,7 +81,7 @@ const DashboardPage: React.FC = () => {
         >
           <BookOpen size={40} />
           <div>
-            <h3>{tongSoSach}</h3>
+            <h3>{loading ? '...' : (overview?.total_books || 0)}</h3>
             <p>Tổng số đầu sách</p>
           </div>
           <span className="stat-growth up">SQL</span>
@@ -80,26 +90,40 @@ const DashboardPage: React.FC = () => {
         <div className="stat-card teal">
           <Users size={40} />
           <div>
-            <h3>1.293</h3>
+            <h3>{loading ? '...' : (overview?.total_readers || 0)}</h3>
             <p>Thành viên</p>
           </div>
-          <span className="stat-growth up">+8%</span>
+          <span className="stat-growth up">Thực tế</span>
         </div>
         <div className="stat-card amber">
           <ReceiptText size={40} />
           <div>
-            <h3>187</h3>
+            <h3>{loading ? '...' : (overview?.total_borrowing || 0)}</h3>
             <p>Đang mượn</p>
           </div>
-          <span className="stat-growth up">+5%</span>
+          <span className="stat-growth up">Thực tế</span>
         </div>
         <div className="stat-card red">
           <AlertTriangle size={40} />
           <div>
-            <h3>9</h3>
+            <h3>{loading ? '...' : (overview?.total_overdue || 0)}</h3>
             <p>Quá hạn</p>
           </div>
-          <span className="stat-growth down">−23%</span>
+          <span className="stat-growth down">Cần xử lý</span>
+        </div>
+
+        {/* Nút xem thống kê chi tiết */}
+        <div 
+          className="stat-card statistics-btn" 
+          onClick={() => navigate('/statistics')}
+          style={{ cursor: 'pointer' }}
+        >
+          <BarChart3 size={40} />
+          <div style={{ flex: 1 }}>
+            <h3>Xem thống kê</h3>
+            <p>Chi tiết đầy đủ</p>
+          </div>
+          <ArrowRight size={24} className="arrow-icon" />
         </div>
       </div>
 

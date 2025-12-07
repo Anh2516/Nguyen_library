@@ -9,3 +9,19 @@ node_modules/
 .env
 /backend/.env
 /frontend/.env
+
+# Bỏ qua các file build và log
+*.log
+dist/
+build/
+
+# Bỏ qua các file cấu hình IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Bỏ qua OS files
+.DS_Store
+Thumbs.db

@@ -7,6 +7,7 @@ const jwt = require('jsonwebtoken'); // Để tạo token
 const pool = require('./db'); // Import kết nối DB
 const authMiddleware = require('./authMiddleware'); // Import "người gác cổng"
 const quanLySachController = require('./quanLySachController'); // Import controller sách
+const statisticsController = require('./controllers/statisticsController'); // Import controller thống kê
 
 const app = express();
 const PORT = 8080; // Cổng backend sẽ chạy
@@ -130,6 +131,31 @@ app.put('/api/books/:id', authMiddleware, quanLySachController.capNhatSach);
 
 // API xóa sách (chỉ admin)
 app.delete('/api/books/:id', authMiddleware, quanLySachController.xoaSach);
+
+// --- Nhiệm vụ Thống kê ---
+// API thống kê tổng quan (Dashboard)
+app.get('/api/statistics/overview', statisticsController.getOverview);
+
+// API sách được mượn nhiều nhất
+app.get('/api/statistics/most-borrowed-books', statisticsController.getMostBorrowedBooks);
+
+// API bạn đọc mượn nhiều nhất
+app.get('/api/statistics/most-borrowing-readers', statisticsController.getMostBorrowingReaders);
+
+// API xu hướng mượn/trả
+app.get('/api/statistics/borrow-trends', statisticsController.getBorrowTrends);
+
+// API tình trạng kho
+app.get('/api/statistics/stock-status', statisticsController.getStockStatus);
+
+// API sách quá hạn
+app.get('/api/statistics/overdue-books', statisticsController.getOverdueBooks);
+
+// API thống kê theo thể loại
+app.get('/api/statistics/category-stats', statisticsController.getCategoryStats);
+
+// API thống kê theo thời gian
+app.get('/api/statistics/time-stats', statisticsController.getTimeStats);
 
 
 // === Chạy Server ===

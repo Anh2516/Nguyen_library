@@ -4,7 +4,7 @@ const mysql = require('mysql2/promise');
 const pool = mysql.createPool({
   host: 'localhost', // Hoặc 127.0.0.1
   user: 'root', // User MySQL của bạn
-  password: '21072006', // Mật khẩu MySQL của bạn
+  password: 'new_password', // Mật khẩu MySQL của bạn
   database: 'quan_ly_thu_vien', // Tên database bạn đã tạo
   waitForConnections: true,
   connectionLimit: 10,

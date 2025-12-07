@@ -8,6 +8,7 @@ import DashboardPage from '@/pages/DashboardPage';
 import BorrowsPage from '@/pages/Borrows';
 import QuanLySachPage from '@/pages/QuanLySachPage';
 import RegisterPage from '@/pages/RegisterPage';
+import StatisticsPage from '@/pages/StatisticsPage';
 import PrivateRoute from '@/components/PrivateRoute';
 
 export default function AppRoutes() {
@@ -22,6 +23,7 @@ export default function AppRoutes() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/books" element={<QuanLySachPage />} />
         <Route path="/borrows" element={<BorrowsPage />} />
+        <Route path="/statistics" element={<StatisticsPage />} />
         <Route path="*" element={<DashboardPage />} />
       </Route>
     </Routes>

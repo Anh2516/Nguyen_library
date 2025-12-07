@@ -21,7 +21,15 @@ const LoginPage: React.FC = () => {
       const res = await axios.post('http://localhost:8080/api/auth/login', { username, password });
       
       if (res.data.token) { 
-        dispatch(loginSuccess(res.data));
+        // Map dữ liệu từ backend sang format Redux
+        dispatch(loginSuccess({
+          token: res.data.token,
+          user: res.data.user || {
+            id: res.data.user?.userId || res.data.user?.user_id || 0,
+            username: res.data.user?.username || '',
+            full_name: res.data.user?.full_name || res.data.user?.fullName || ''
+          }
+        }));
         navigate('/dashboard');
       } else {
         setError(res.data.message || 'Lỗi đăng nhập không xác định');

@@ -11,10 +11,27 @@ interface AuthState {
   token: string | null;
 }
 
-const initialState: AuthState = {
-  user: null,
-  token: null,
+// Load từ localStorage khi khởi động
+const loadAuthFromStorage = (): AuthState => {
+  try {
+    const token = localStorage.getItem('token');
+    const userStr = localStorage.getItem('user');
+    if (token && userStr) {
+      return {
+        token,
+        user: JSON.parse(userStr),
+      };
+    }
+  } catch (error) {
+    console.error('Error loading auth from storage:', error);
+  }
+  return {
+    user: null,
+    token: null,
+  };
 };
+
+const initialState: AuthState = loadAuthFromStorage();
 
 const authSlice = createSlice({
   name: 'auth',
@@ -23,10 +40,16 @@ const authSlice = createSlice({
     loginSuccess(state, action: PayloadAction<{ user: User; token: string }>) {
       state.user = action.payload.user;
       state.token = action.payload.token;
+      // Lưu vào localStorage
+      localStorage.setItem('token', action.payload.token);
+      localStorage.setItem('user', JSON.stringify(action.payload.user));
     },
     logout(state) {
       state.user = null;
       state.token = null;
+      // Xóa khỏi localStorage
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
     },
   },
 });

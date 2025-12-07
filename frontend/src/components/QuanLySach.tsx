@@ -43,10 +43,10 @@ const QuanLySach: React.FC = () => {
   const [formData, setFormData] = useState({
     title: '',
     author: '',
-    category_id: 1,
-    published_year: 2020,
-    total_quantity: 10,
-    available_quantity: 10,
+    category_id: 0,
+    published_year: undefined as number | undefined,
+    total_quantity: 0,
+    available_quantity: 0,
     image_url: ''
   });
 
@@ -56,9 +56,6 @@ const QuanLySach: React.FC = () => {
       try {
         const data = await apiThuVien.layDanhSachTheLoai();
         setDanhSachTheLoai(data);
-        if (data.length > 0) {
-            setFormData(prev => ({...prev, category_id: data[0].category_id}));
-        }
       } catch (error) { console.error("Lỗi tải thể loại:", error); }
     };
     fetchTheLoai();
@@ -91,7 +88,12 @@ const QuanLySach: React.FC = () => {
       }
 
       const dataToSend = {
-        ...formData,
+        title: formData.title,
+        author: formData.author,
+        category_id: formData.category_id > 0 ? formData.category_id : null,
+        published_year: formData.published_year || null,
+        total_quantity: formData.total_quantity,
+        available_quantity: formData.available_quantity,
         image_url: formData.image_url || 'https://placehold.co/300x400?text=No+Image'
       };
 
@@ -104,7 +106,24 @@ const QuanLySach: React.FC = () => {
       }
       setHienModal(false);
       taiDanhSachSach();
-    } catch (error) { alert('Có lỗi xảy ra, vui lòng kiểm tra lại!'); }
+    } catch (error: any) { 
+      console.error('Lỗi khi thêm/sửa sách:', error);
+      let errorMessage = 'Có lỗi xảy ra, vui lòng kiểm tra lại!';
+      
+      if (error.response) {
+        if (error.response.status === 401) {
+          errorMessage = 'Bạn chưa đăng nhập hoặc phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!';
+        } else if (error.response.status === 403) {
+          errorMessage = 'Bạn không có quyền thực hiện thao tác này!';
+        } else if (error.response.data && error.response.data.message) {
+          errorMessage = error.response.data.message;
+        }
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+      
+      alert(errorMessage);
+    }
   };
 
   const handleXoa = async (id: number) => {
@@ -119,11 +138,12 @@ const QuanLySach: React.FC = () => {
   const openAddModal = () => {
     setDangSuaSach(null);
     setFormData({
-      title: '', author: '',
-      category_id: danhSachTheLoai.length > 0 ? danhSachTheLoai[0].category_id : 1,
-      published_year: new Date().getFullYear(),
-      total_quantity: 10,
-      available_quantity: 10,
+      title: '', 
+      author: '',
+      category_id: 0,
+      published_year: undefined,
+      total_quantity: 0,
+      available_quantity: 0,
       image_url: ''
     });
     setHienModal(true);
@@ -132,9 +152,10 @@ const QuanLySach: React.FC = () => {
   const openEditModal = (sach: Sach) => {
     setDangSuaSach(sach);
     setFormData({
-      title: sach.title || '', author: sach.author || '',
-      category_id: sach.category_id || 1,
-      published_year: sach.published_year || 2020,
+      title: sach.title || '', 
+      author: sach.author || '',
+      category_id: sach.category_id || 0,
+      published_year: sach.published_year || undefined,
       total_quantity: sach.total_quantity || 0,
       available_quantity: sach.available_quantity || 0,
       image_url: sach.image_url || ''
@@ -211,45 +232,138 @@ const QuanLySach: React.FC = () => {
           <div className="modal-content">
             <h3>{dangSuaSach ? 'Cập Nhật Sách' : 'Thêm Sách Mới'}</h3>
             <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label>Tên sách:</label>
-                <input required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} />
-              </div>
-              <div className="form-group">
-                <label>Link ảnh:</label>
-                <div style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
-                  <input value={formData.image_url} onChange={e => setFormData({...formData, image_url: e.target.value})} placeholder="https://..." />
-                  {formData.image_url && <img src={formData.image_url} alt="Pre" style={{width:40, height:40, objectFit:'cover', borderRadius:5}} />}
-                </div>
-              </div>
-              <div className="form-group">
-                <label>Tác giả:</label>
-                <input required value={formData.author} onChange={e => setFormData({...formData, author: e.target.value})} />
-              </div>
-              <div className="form-row">
+              {/* Section 1: Thông tin cơ bản */}
+              <div className="form-section">
+                <h4 className="section-title">Thông tin cơ bản</h4>
                 <div className="form-group">
-                   <label>Thể loại:</label>
-                   <select value={formData.category_id} onChange={e => setFormData({...formData, category_id: Number(e.target.value)})}>
+                  <label>
+                    Tên sách <span className="required">*</span>
+                  </label>
+                  <input 
+                    required 
+                    value={formData.title} 
+                    onChange={e => setFormData({...formData, title: e.target.value})}
+                    placeholder="Nhập tên sách..."
+                  />
+                </div>
+                <div className="form-group">
+                  <label>
+                    Tác giả <span className="required">*</span>
+                  </label>
+                  <input 
+                    required 
+                    value={formData.author} 
+                    onChange={e => setFormData({...formData, author: e.target.value})}
+                    placeholder="Nhập tên tác giả..."
+                  />
+                </div>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Thể loại</label>
+                    <select 
+                      value={formData.category_id || ''} 
+                      onChange={e => setFormData({...formData, category_id: e.target.value ? Number(e.target.value) : 0})}
+                    >
+                      <option value="">-- Chọn thể loại --</option>
                       {danhSachTheLoai.map(tl => (
                         <option key={tl.category_id} value={tl.category_id}>{tl.name}</option>
                       ))}
-                   </select>
-                </div>
-                <div className="form-group">
-                  <label>Năm XB:</label>
-                  <input required type="number" value={formData.published_year} onChange={e => setFormData({...formData, published_year: Number(e.target.value)})} />
-                </div>
-              </div>
-              <div className="form-row">
-                <div className="form-group">
-                    <label>Tổng số lượng:</label>
-                    <input required type="number" value={formData.total_quantity} onChange={e => setFormData({...formData, total_quantity: Number(e.target.value)})} />
-                </div>
-                <div className="form-group">
-                    <label>Số lượng có sẵn:</label>
-                    <input required type="number" value={formData.available_quantity} onChange={e => setFormData({...formData, available_quantity: Number(e.target.value)})} />
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label>Năm xuất bản</label>
+                    <input 
+                      type="number" 
+                      min="1000" 
+                      max={new Date().getFullYear() + 1}
+                      value={formData.published_year || ''} 
+                      onChange={e => setFormData({...formData, published_year: e.target.value ? Number(e.target.value) : undefined})}
+                      placeholder="VD: 2024"
+                    />
+                  </div>
                 </div>
               </div>
+
+              {/* Section 2: Hình ảnh */}
+              <div className="form-section">
+                <h4 className="section-title">Hình ảnh</h4>
+                <div className="form-group">
+                  <label>Link ảnh bìa</label>
+                  <div className="image-preview-container">
+                    <input 
+                      type="url"
+                      value={formData.image_url} 
+                      onChange={e => setFormData({...formData, image_url: e.target.value})} 
+                      placeholder="https://example.com/image.jpg"
+                    />
+                    {formData.image_url && (
+                      <img 
+                        src={formData.image_url} 
+                        alt="Preview" 
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    )}
+                  </div>
+                  <p className="field-hint">Để trống sẽ sử dụng ảnh mặc định</p>
+                </div>
+              </div>
+
+              {/* Section 3: Số lượng */}
+              <div className="form-section">
+                <h4 className="section-title">Quản lý số lượng</h4>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>
+                      Tổng số lượng <span className="required">*</span>
+                    </label>
+                    <input 
+                      required 
+                      type="number" 
+                      min="0"
+                      value={formData.total_quantity} 
+                      onChange={e => {
+                        const val = Number(e.target.value);
+                        setFormData({
+                          ...formData, 
+                          total_quantity: val,
+                          available_quantity: Math.min(formData.available_quantity, val)
+                        });
+                      }}
+                      placeholder="0"
+                    />
+                    <p className="field-hint">Tổng số cuốn sách có trong thư viện</p>
+                  </div>
+                  <div className="form-group">
+                    <label>
+                      Số lượng có sẵn <span className="required">*</span>
+                    </label>
+                    <input 
+                      required 
+                      type="number" 
+                      min="0"
+                      max={formData.total_quantity}
+                      value={formData.available_quantity} 
+                      onChange={e => {
+                        const val = Number(e.target.value);
+                        if (val <= formData.total_quantity) {
+                          setFormData({...formData, available_quantity: val});
+                        }
+                      }}
+                      placeholder="0"
+                    />
+                    <p className="field-hint">Số cuốn có thể cho mượn</p>
+                  </div>
+                </div>
+                {formData.total_quantity > 0 && (
+                  <div className="quantity-info">
+                    <span className="info-label">Đang mượn:</span>
+                    <span className="info-value">{formData.total_quantity - formData.available_quantity} cuốn</span>
+                  </div>
+                )}
+              </div>
+
               <div className="modal-actions">
                 <button type="button" className="btn-cancel" onClick={() => setHienModal(false)}>Hủy bỏ</button>
                 <button type="submit" className="btn-save">Lưu lại</button>

@@ -1,7 +1,7 @@
 // src/components/layout/Sidebar.tsx
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, BookOpen, Users, ReceiptText } from 'lucide-react';
+import { Home, BookOpen, Users, ReceiptText, BarChart3 } from 'lucide-react';
 
 export default function Sidebar() {
   const location = useLocation();
@@ -11,6 +11,7 @@ export default function Sidebar() {
     { icon: BookOpen, label: "Quản lý sách", path: "/books" },
     { icon: Users, label: "Quản lý thành viên", path: "/members" },
     { icon: ReceiptText, label: "Mượn/Trả sách", path: "/borrows" },
+    { icon: BarChart3, label: "Thống kê", path: "/statistics" },
   ];
 
   return (

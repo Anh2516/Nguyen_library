@@ -32,6 +32,32 @@
   -webkit-text-fill-color: transparent;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statistics-header-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.3), 0 2px 4px -1px rgba(102, 126, 234, 0.2);
+  transition: all 0.3s ease;
+}
+
+.statistics-header-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.4);
+}
+
 .dashboard-date {
   display: flex;
   align-items: center;
@@ -113,6 +139,41 @@
 /* Màu Red (Quá hạn) */
 .stat-card.red svg { background: #fee2e2; color: #dc2626; }
 .stat-card.red:hover { box-shadow: 0 20px 25px -5px rgba(220, 38, 38, 0.3); }
+
+/* Nút Thống kê (Gradient đặc biệt) */
+.stat-card.statistics-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.stat-card.statistics-btn svg {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.stat-card.statistics-btn h3 {
+  color: white;
+  font-size: 1.4rem;
+}
+
+.stat-card.statistics-btn p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-card.statistics-btn .arrow-icon {
+  transition: transform 0.3s ease;
+  color: white;
+}
+
+.stat-card.statistics-btn:hover .arrow-icon {
+  transform: translateX(5px);
+}
+
+.stat-card.statistics-btn:hover {
+  box-shadow: 0 20px 25px -5px rgba(102, 126, 234, 0.4);
+  transform: translateY(-8px) scale(1.02);
+}
 
 
 .stat-card h3 { font-size: 1.8rem; margin: 0; font-weight: 800; color: #1a202c; }
