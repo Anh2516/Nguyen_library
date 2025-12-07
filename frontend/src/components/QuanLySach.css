@@ -1,0 +1,98 @@
+/* File: frontend/src/components/QuanLySach.css */
+
+.quan-ly-sach-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh; padding: 30px;
+  font-family: 'Segoe UI', sans-serif; color: #2d3748;
+}
+
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.page-header h2 { display: flex; align-items: center; gap: 12px; color: #1a202c; font-size: 1.8rem; margin: 0; }
+
+.btn-back { background: white; border: none; border-radius: 12px; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #4a5568; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); transition: all 0.2s; }
+.btn-back:hover { background: #edf2f7; transform: translateX(-5px); }
+
+.btn-primary { background: linear-gradient(135deg, #4f46e5, #3b82f6); color: white; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px -3px rgba(79, 70, 229, 0.4); transition: all 0.3s; }
+.btn-primary:hover { transform: translateY(-3px); }
+
+/* --- STYLE CHO SEARCH BAR CÓ ICON --- */
+.search-bar { 
+  margin-bottom: 35px; 
+  position: relative; /* Cần thiết để icon dùng absolute */
+  max-width: 600px; 
+}
+.search-bar input { 
+  width: 100%; 
+  padding: 16px 16px 16px 55px; /* Padding trái lớn để tránh đè lên icon */
+  border: 1px solid rgba(255,255,255,0.3); 
+  border-radius: 16px; 
+  background: rgba(255,255,255,0.7); 
+  backdrop-filter: blur(10px); 
+  font-size: 1rem; 
+  box-sizing: border-box; 
+}
+.search-bar input:focus { outline: none; background: white; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+
+.search-icon { 
+  position: absolute; 
+  left: 20px; /* Căn trái 20px */
+  top: 50%; 
+  transform: translateY(-50%); /* Căn giữa theo chiều dọc */
+  color: #718096; 
+  pointer-events: none; /* Để click vào icon vẫn focus vào input */
+}
+
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+.book-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08); transition: all 0.4s; display: flex; flex-direction: column; position: relative; }
+.book-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
+
+.book-image { height: 220px; width: 100%; position: relative; overflow: hidden; background: #cbd5e0; }
+.book-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.book-card:hover .book-image img { transform: scale(1.12); }
+
+.status-badge { position: absolute; top: 15px; right: 15px; padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: white; backdrop-filter: blur(5px); }
+.status-badge.available { background: rgba(16, 185, 129, 0.9); }
+.status-badge.out-of-stock { background: rgba(239, 68, 68, 0.9); }
+
+.book-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.book-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #718096; font-weight: 600; margin-bottom: 10px; }
+.book-category { color: #6366f1; }
+.book-title { font-size: 1.25rem; font-weight: 800; color: #1a202c; margin: 0 0 8px 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.book-author { font-size: 0.95rem; color: #4a5568; margin: 0 0 20px 0; font-weight: 500; }
+
+.book-stats { display: flex; gap: 10px; padding: 12px; background: #f8fafc; border-radius: 12px; margin-bottom: 20px; margin-top: auto; border: 1px solid #edf2f7; }
+.stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-item .label { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+.stat-item .value { font-size: 1.1rem; font-weight: 800; color: #334155; }
+.stat-item .value.highlight { color: #4f46e5; }
+
+.book-actions { display: flex; gap: 12px; margin-top: 10px; position: relative; z-index: 10; }
+.btn-action { flex: 1; padding: 10px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.btn-action.edit { background: #eef2ff; color: #4f46e5; }
+.btn-action.edit:hover { background: #4f46e5; color: white; }
+.btn-action.delete { background: #fef2f2; color: #ef4444; }
+.btn-action.delete:hover { background: #ef4444; color: white; }
+
+.pagination { margin-top: 40px; display: flex; justify-content: center; gap: 10px; }
+.pagination button { background: white; border: 1px solid #e2e8f0; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+.pagination button:hover:not(:disabled) { background: #4f46e5; color: white; }
+
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 9999; backdrop-filter: blur(4px); animation: fadeInOverlay 0.2s; }
+.modal-content { background: white; width: 500px; max-width: 90%; padding: 30px; border-radius: 20px; position: relative; animation: slideDown 0.3s; max-height: 90vh; overflow-y: auto; }
+.modal-content h3 { margin-top: 0; margin-bottom: 20px; color: #1a202c; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
+
+.form-group { margin-bottom: 15px; }
+.form-row { display: flex; gap: 15px; }
+.form-row .form-group { flex: 1; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568; }
+.form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 10px; font-size: 1rem; box-sizing: border-box; }
+.form-group input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+.btn-cancel { background: #f1f5f9; color: #64748b; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.btn-save { background: linear-gradient(135deg, #4f46e5, #4338ca); color: white; border: none; padding: 10px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.loading-text, .no-data { text-align: center; padding: 40px; color: #94a3b8; width: 100%; grid-column: 1 / -1; }
