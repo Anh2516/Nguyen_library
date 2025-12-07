@@ -14,6 +14,8 @@ const DashboardPage: React.FC = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const user = useSelector((state: any) => state.auth.user);
   const [modalOpen, setModalOpen] = useState(false);
+  
+  // State lưu tổng số sách lấy từ SQL
   const [tongSoSach, setTongSoSach] = useState<number | string>('...');
 
   const handleLogout = () => {
@@ -21,7 +23,14 @@ const DashboardPage: React.FC = () => {
     navigate('/login');
   };
 
-<<<<<<< HEAD
+  // Dữ liệu giả cho phần hoạt động gần đây
+  const recentActivities = [
+    { id: 1, name: 'Nguyễn Văn An', action: ' mượn sách', book: 'Lập trình ReactJS Nâng Cao' },
+    { id: 2, name: 'Trần Thị Bình', action: 'đã trả sách', book: 'Node.js Toàn Tập' },
+    { id: 3, name: 'Lê Văn Cường', action: 'đã mượn sách', book: 'Thuật toán và Cấu trúc dữ liệu' },
+  ];
+
+  // --- GIỮ LẠI ĐOẠN NÀY: Gọi API lấy số liệu thực tế từ SQL ---
   useEffect(() => {
     const laySoLieu = async () => {
       try {
@@ -37,10 +46,9 @@ const DashboardPage: React.FC = () => {
     laySoLieu();
   }, []);
 
-=======
->>>>>>> 4d6fe6c29dfb6d14b08a9706168ee972c2b09941
   return (
     <div className="dashboard-page">
+      {/* Header */}
       <div className="dashboard-header">
         <div>
           <h1>Chào mừng quay trở lại, {user?.full_name || 'Quản trị viên'}!</h1>
@@ -53,12 +61,13 @@ const DashboardPage: React.FC = () => {
         </button>
       </div>
       
+      {/* Các ô thống kê */}
       <div className="stats-grid">
-        {/* --- Ô TỔNG SỐ SÁCH (Đã sửa) --- */}
+        {/* --- Ô TỔNG SỐ SÁCH (Click vào để sang trang quản lý) --- */}
         <div 
           className="stat-card indigo" 
-          onClick={() => navigate('/books')}  // <-- Dòng quan trọng để chuyển trang
-          style={{ cursor: 'pointer' }}       // <-- Hiện hình bàn tay khi di chuột
+          onClick={() => navigate('/books')}
+          style={{ cursor: 'pointer' }}
         >
           <BookOpen size={40} />
           <div>
@@ -94,23 +103,28 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-<<<<<<< HEAD
+      {/* Hoạt động gần đây */}
       <div className="recent-activity">
         <h2>Hoạt động gần đây</h2>
-        {/* Phần activity giữ nguyên */}
+        <div className="activity-list">
+          {recentActivities.map((a) => (
+            <div key={a.id} className="activity-item">
+              <strong>{a.name}</strong> {a.action}{' '}
+              <em>“{a.book}”</em>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <button onClick={() => setModalOpen(true)} className="fab-button">
-=======
       {/* Nút FAB tạo phiếu mượn */}
-      <button
-        onClick={() => setModalOpen(true)}
+      <button 
+        onClick={() => setModalOpen(true)} 
         className="fab-button"
         title="Tạo phiếu mượn mới"
       >
->>>>>>> 4d6fe6c29dfb6d14b08a9706168ee972c2b09941
         <Plus size={32} />
       </button>
+
       <BorrowModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );
